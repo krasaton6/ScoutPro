@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ScoutPro</title>
+
+<style>
+/* ОСНОВНЫЕ СТИЛИ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ШАПКА */
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* НАВИГАЦИЯ */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+nav button {
+  background: #34495e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: #3d566e;
+}
+
+nav button.active {
+  background: #3498db;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+main {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* КАРТОЧКИ */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* ФОРМЫ */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button.submit {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+}
+
+button.submit:hover {
+  background: #2980b9;
+}
+
+/* ПРОФИЛИ */
+.profile-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.profile-type {
+  background: #ecf0f1;
+  color: #7f8c8d;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.profile-info {
+  color: #666;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.profile-description {
+  color: #555;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* КВЕСТЫ */
+.quests {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.quest {
+  background: #f8f9fa;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #e9ecef;
+}
+
+.quest:hover {
+  background: #e9ecef;
+}
+
+.quest.completed {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+/* ДЕЙСТВИЯ ПРОФИЛЯ */
+.profile-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.rating {
+  color: #f39c12;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.like-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.like-btn:hover {
+  background: #c0392b;
+}
+
+/* ФИЛЬТРЫ */
+.filter-controls {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-row input,
+.filter-row select {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ПУСТОЙ ЭКРАН */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7f8c8d;
+}
+
+.empty-state h3 {
+  margin-bottom: 10px;
+  color: #34495e;
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+  
+  nav button {
+    width: 100%;
+  }
+  
+  .filter-row {
+    flex-direction: column;
+  }
+  
+  .filter-row input,
+  .filter-row select {
+    min-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+    <header>
+  <h1>ScoutPro</h1>
+  <nav>
+    <button onclick="showSection('home')" class="active">Главная</button>
+    <button onclick="showSection('register')">Регистрация</button>
+    <button onclick="showSection('profiles')">Профили</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section id="home" class="section active">
+    <div class="card">
+      <h2>Добро пожаловать в ScoutPro</h2>
+      <p>Система для спортсменов и скаутов с рейтингом и квестами.</p>
+      
+      <div style="margin: 20px 0; padding: 15px; background: #ecf0f1; border-radius: 6px;">
+        <h3 style="margin-bottom: 10px;">Как это работает:</h3>
+        <ol style="margin-left: 20px;">
+          <li>Создайте профиль спортсмена или скаута</li>
+          <li>Спортсмены выполняют квесты для повышения рейтинга</li>
+          <li>Скауты оценивают спортсменов лайками</li>
+          <li>Рейтинг рассчитывается автоматически</li>
+        </ol>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div style="text-align: center; padding: 15px; background: white; border: 1px solid #ddd; border-radius: 6px;">
+          <div style="font-size: 24px; font-weight: bold; color: #3498db;" id="homeTotalProfiles">0</div>
+          <div>Всего профилей</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: white; border: 1px solid #ddd; border-radius: 6px;">
+          <div style="font-size: 24px; font-weight: bold; color: #2ecc71;" id="homeAthletes">0</div>
+          <div>Спортсменов</div>
+        </div>
+        <div style="text-align: center; padding: 15px; background: white; border: 1px solid #ddd; border-radius: 6px;">
+          <div style="font-size: 24px; font-weight: bold; color: #e74c3c;" id="homeScouts">0</div>
+          <div>Скаутов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕГИСТРАЦИЯ -->
+  <section id="register" class="section">
+    <div class="card">
+      <h2>Создать профиль</h2>
+      
+      <form id="registerForm" onsubmit="registerProfile(event)">
+        <div class="form-group">
+          <label>Тип профиля</label>
+          <select id="role" required>
+            <option value="">Выберите тип</option>
+            <option value="athlete">Спортсмен</option>
+            <option value="scout">Скаут</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" id="name" required placeholder="Ваше имя">
+        </div>
+        
+        <div class="form-group">
+          <label>Возраст</label>
+          <input type="number" id="age" required min="10" max="99">
+        </div>
+        
+        <div class="form-group">
+          <label>Город</label>
+          <input type="text" id="city" required placeholder="Ваш город">
+        </div>
+        
+        <div class="form-group">
+          <label>Вид спорта</label>
+          <input type="text" id="sport" required placeholder="Например: футбол">
+        </div>
+        
+        <div class="form-group">
+          <label>О себе</label>
+          <textarea id="about" required placeholder="Расскажите о себе"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Видео (ссылка)</label>
+          <input type="url" id="video" placeholder="https://youtube.com/...">
+        </div>
+        
+        <button type="submit" class="submit">Создать</button>
+      </form>
+    </div>
+  </section>
+    <!-- ПРОФИЛИ -->
+  <section id="profiles" class="section">
+    <div class="card">
+      <h2>Все профили</h2>
+      
+      <div class="filter-controls">
+        <div class="filter-row">
+          <select id="filterType" onchange="loadProfiles()">
+            <option value="all">Все профили</option>
+            <option value="athlete">Спортсмены</option>
+            <option value="scout">Скауты</option>
+          </select>
+          
+          <input type="text" id="search" placeholder="Поиск по имени или виду спорта" oninput="loadProfiles()">
+          
+          <select id="sortBy" onchange="loadProfiles()">
+            <option value="rating">По рейтингу</option>
+            <option value="name">По имени</option>
+            <option value="likes">По лайкам</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="profilesContainer">
+        <!-- Профили загружаются здесь -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============ ДАННЫЕ ============
+let profiles = [];
+
+// ============ НАВИГАЦИЯ ============
+function showSection(sectionId) {
+  // Обновляем кнопки
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Находим нужную кнопку
+  const buttons = document.querySelectorAll('nav button');
+  if (sectionId === 'home') buttons[0].classList.add('active');
+  if (sectionId === 'register') buttons[1].classList.add('active');
+  if (sectionId === 'profiles') buttons[2].classList.add('active');
+  
+  // Показываем нужную секцию
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.remove('active');
+  });
+  document.getElementById(sectionId).classList.add('active');
+  
+  // Обновляем данные для секции
+  if (sectionId === 'home') updateHomeStats();
+  if (sectionId === 'profiles') loadProfiles();
+}
+
+// ============ СОХРАНЕНИЕ ДАННЫХ ============
+function loadProfilesFromStorage() {
+  const saved = localStorage.getItem('scoutpro_profiles');
+  profiles = saved ? JSON.parse(saved) : [];
+  
+  // Если нет данных, добавляем примеры
+  if (profiles.length === 0) {
+    addExampleProfiles();
+  }
+}
+
+function saveProfiles() {
+  localStorage.setItem('scoutpro_profiles', JSON.stringify(profiles));
+  updateHomeStats();
+}
+
+// ============ ПРИМЕРЫ ПРОФИЛЕЙ ============
+function addExampleProfiles() {
+  const exampleProfiles = [
+    {
+      id: '1',
+      role: 'athlete',
+      name: 'Алексей Иванов',
+      age: 22,
+      city: 'Москва',
+      sport: 'Футбол',
+      about: 'Нападающий, ищу команду для профессиональной карьеры.',
+      video: '',
+      rating: 25,
+      likes: 2,
+      quests: [
+        { id: 1, text: 'Заполнить профиль', completed: true },
+        { id: 2, text: 'Добавить видео', completed: false },
+        { id: 3, text: 'Получить 3 лайка', completed: false }
+      ]
+    },
+    {
+      id: '2',
+      role: 'scout',
+      name: 'Мария Петрова',
+      age: 35,
+      city: 'Санкт-Петербург',
+      sport: 'Разные',
+      about: 'Скаут с 10-летним опытом. Ищу талантливых спортсменов.',
+      video: '',
+      rating: 0,
+      likes: 0,
+      quests: []
+    },
+    {
+      id: '3',
+      role: 'athlete',
+      name: 'Дмитрий Смирнов',
+      age: 19,
+      city: 'Казань',
+      sport: 'Баскетбол',
+      about: 'Разыгрывающий, участник чемпионата России.',
+      video: 'https://youtube.com/example',
+      rating: 35,
+      likes: 4,
+      quests: [
+        { id: 1, text: 'Заполнить профиль', completed: true },
+        { id: 2, text: 'Добавить видео', completed: true },
+        { id: 3, text: 'Получить 3 лайка', completed: true }
+      ]
+    }
+  ];
+  
+  profiles = exampleProfiles;
+  saveProfiles();
+}
+
+// ============ ГЛАВНАЯ СТРАНИЦА ============
+function updateHomeStats() {
+  const athletes = profiles.filter(p => p.role === 'athlete').length;
+  const scouts = profiles.filter(p => p.role === 'scout').length;
+  
+  document.getElementById('homeTotalProfiles').textContent = profiles.length;
+  document.getElementById('homeAthletes').textContent = athletes;
+  document.getElementById('homeScouts').textContent = scouts;
+}
+    // ============ РЕГИСТРАЦИЯ ============
+function registerProfile(event) {
+  event.preventDefault();
+  
+  const role = document.getElementById('role').value;
+  const name = document.getElementById('name').value;
+  const age = document.getElementById('age').value;
+  const city = document.getElementById('city').value;
+  const sport = document.getElementById('sport').value;
+  const about = document.getElementById('about').value;
+  const video = document.getElementById('video').value;
+  
+  // Создаем новый профиль
+  const newProfile = {
+    id: Date.now().toString(),
+    role: role,
+    name: name,
+    age: parseInt(age),
+    city: city,
+    sport: sport,
+    about: about,
+    video: video,
+    rating: 0,
+    likes: 0,
+    quests: role === 'athlete' ? [
+      { id: 1, text: 'Заполнить профиль', completed: true },
+      { id: 2, text: 'Добавить видео', completed: !!video },
+      { id: 3, text: 'Получить 3 лайка', completed: false }
+    ] : []
+  };
+  
+  // Добавляем профиль
+  profiles.push(newProfile);
+  saveProfiles();
+  
+  // Очищаем форму
+  document.getElementById('registerForm').reset();
+  
+  // Переходим к профилям
+  showSection('profiles');
+  
+  // Показываем сообщение
+  alert('Профиль создан!');
+}
+
+// ============ ЗАГРУЗКА ПРОФИЛЕЙ ============
+function loadProfiles() {
+  const filterType = document.getElementById('filterType').value;
+  const search = document.getElementById('search').value.toLowerCase();
+  const sortBy = document.getElementById('sortBy').value;
+  
+  // Фильтрация
+  let filteredProfiles = profiles;
+  
+  if (filterType !== 'all') {
+    filteredProfiles = filteredProfiles.filter(p => p.role === filterType);
+  }
+  
+  if (search) {
+    filteredProfiles = filteredProfiles.filter(p => 
+      p.name.toLowerCase().includes(search) ||
+      p.sport.toLowerCase().includes(search)
+    );
+  }
+  
+  // Сортировка
+  filteredProfiles.sort((a, b) => {
+    if (sortBy === 'rating') return b.rating - a.rating;
+    if (sortBy === 'likes') return b.likes - a.likes;
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    return 0;
+  });
+  
+  // Отображение
+  displayProfiles(filteredProfiles);
+}
+
+function displayProfiles(profilesToShow) {
+  const container = document.getElementById('profilesContainer');
+  
+  if (profilesToShow.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>Профили не найдены</h3>
+        <p>Попробуйте изменить параметры поиска</p>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = profilesToShow.map(profile => `
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-name">${profile.name}</div>
+        <div class="profile-type">${profile.role === 'athlete' ? 'Спортсмен' : 'Скаут'}</div>
+      </div>
+      
+      <div class="profile-info">
+        ${profile.age} лет, ${profile.city}<br>
+        <strong>${profile.sport}</strong>
+      </div>
+      
+      <div class="profile-description">
+        ${profile.about}
+      </div>
+      
+      ${profile.video ? `
+        <div style="margin: 10px 0;">
+          <a href="${profile.video}" target="_blank" style="color: #3498db; text-decoration: none;">
+            📹 Видео
+          </a>
+        </div>
+      ` : ''}
+      
+      ${profile.role === 'athlete' && profile.quests.length > 0 ? `
+        <div class="quests">
+          <strong>Квесты:</strong>
+          ${profile.quests.map(quest => `
+            <div class="quest ${quest.completed ? 'completed' : ''}" 
+                 onclick="toggleQuest('${profile.id}', ${quest.id})">
+              ${quest.completed ? '✓' : '○'} ${quest.text}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      
+      <div class="profile-actions">
+        <div class="rating">⭐️ ${profile.rating}</div>
+        ${profile.role === 'athlete' ? `
+          <button class="like-btn" onclick="likeProfile('${profile.id}')">
+            ❤️ ${profile.likes}
+          </button>
+        ` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+    // ============ ДЕЙСТВИЯ С ПРОФИЛЯМИ ============
+function likeProfile(profileId) {
+  const profile = profiles.find(p => p.id === profileId);
+  if (profile) {
+    profile.likes++;
+    profile.rating += 5; // Каждый лайк дает +5 к рейтингу
+    saveProfiles();
+    loadProfiles();
+    
+    // Анимация кнопки
+    event.target.style.transform = 'scale(1.1)';
+    setTimeout(() => {
+      event.target.style.transform = 'scale(1)';
+    }, 200);
+  }
+}
+
+function toggleQuest(profileId, questId) {
+  const profile = profiles.find(p => p.id === profileId);
+  if (profile && profile.quests) {
+    const quest = profile.quests.find(q => q.id === questId);
+    if (quest) {
+      quest.completed = !quest.completed;
+      
+      // Пересчитываем рейтинг
+      const completedQuests = profile.quests.filter(q => q.completed).length;
+      profile.rating = completedQuests * 10 + profile.likes * 5;
+      
+      saveProfiles();
+      loadProfiles();
+    }
+  }
+}
+
+// ============ ЗАГРУЗКА ПРИ ЗАПУСКЕ ============
+document.addEventListener('DOMContentLoaded', function() {
+  loadProfilesFromStorage();
+  updateHomeStats();
+});
+
+// ============ ГЛОБАЛЬНЫЕ ФУНКЦИИ ============
+window.showSection = showSection;
+window.registerProfile = registerProfile;
+window.likeProfile = likeProfile;
+window.toggleQuest = toggleQuest;
+</script>
+
+</body>
+</html>
